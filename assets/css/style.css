@@ -1,0 +1,549 @@
+/* ============================================
+   Help Desk Aziendale - Stili Custom
+   ============================================ */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --sidebar-color: #343a40;
+    --sidebar-width: 260px;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-color);
+    color: #fff;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 15px 0;
+}
+
+.sidebar-menu li {
+    margin: 2px 0;
+}
+
+.sidebar-menu .menu-header {
+    padding: 15px 20px 5px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-left: 3px solid var(--primary-color);
+}
+
+.sidebar-menu a i {
+    width: 25px;
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+#content {
+    margin-left: var(--sidebar-width);
+    transition: all 0.3s ease;
+    min-height: 100vh;
+}
+
+#content.expanded {
+    margin-left: 0;
+}
+
+/* Top Navbar */
+.navbar {
+    padding: 15px 20px;
+}
+
+#sidebarToggle {
+    border: none;
+    background: none;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Stats Cards */
+.stats-card {
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card .icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.stats-card .number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stats-card .label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.stats-card.primary { background: linear-gradient(135deg, #007bff, #0056b3); }
+.stats-card.success { background: linear-gradient(135deg, #28a745, #1e7e34); }
+.stats-card.warning { background: linear-gradient(135deg, #ffc107, #d39e00); }
+.stats-card.danger { background: linear-gradient(135deg, #dc3545, #bd2130); }
+.stats-card.info { background: linear-gradient(135deg, #17a2b8, #117a8b); }
+
+/* ============================================
+   Tables
+   ============================================ */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    border-top: none;
+    border-bottom: 2px solid #eee;
+    font-weight: 600;
+    color: #495057;
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ============================================
+   Badges & Status
+   ============================================ */
+.badge {
+    padding: 6px 12px;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ============================================
+   Forms
+   ============================================ */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.875rem;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* ============================================
+   Tickets
+   ============================================ */
+.ticket-list .ticket-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease;
+}
+
+.ticket-list .ticket-item:hover {
+    background: #f8f9fa;
+}
+
+.ticket-list .ticket-item:last-child {
+    border-bottom: none;
+}
+
+.ticket-number {
+    font-family: monospace;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.ticket-subject {
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+}
+
+.ticket-subject:hover {
+    color: var(--primary-color);
+}
+
+.ticket-meta {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* Ticket Detail */
+.ticket-header {
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: #fff;
+    padding: 30px;
+    border-radius: 10px 10px 0 0;
+}
+
+.ticket-header h2 {
+    margin-bottom: 10px;
+}
+
+.ticket-replies {
+    padding: 20px;
+}
+
+.reply-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.reply-item.internal {
+    background: #fff3cd;
+    border-left: 3px solid #ffc107;
+}
+
+.reply-item.operator {
+    background: #e7f3ff;
+    border-left: 3px solid var(--primary-color);
+}
+
+.reply-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.reply-content {
+    flex: 1;
+}
+
+.reply-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.reply-author {
+    font-weight: 600;
+}
+
+.reply-date {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.reply-message {
+    line-height: 1.6;
+}
+
+/* ============================================
+   Notifications Dropdown
+   ============================================ */
+.notifications-dropdown {
+    width: 350px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item:hover {
+    background: #f8f9fa;
+}
+
+.notification-item.unread {
+    background: #e7f3ff;
+}
+
+/* ============================================
+   Login/Register Page
+   ============================================ */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.auth-card .logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-card .logo i {
+    font-size: 3rem;
+    color: var(--primary-color);
+}
+
+/* ============================================
+   Color Picker
+   ============================================ */
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-picker-wrapper input[type="color"] {
+    width: 50px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.color-preview {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+    }
+
+    .sidebar.show {
+        width: var(--sidebar-width);
+    }
+
+    #content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-card .number {
+        font-size: 1.5rem;
+    }
+
+    .auth-card {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .notifications-dropdown {
+        width: 300px;
+    }
+}
+
+/* ============================================
+   Utilities
+   ============================================ */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.border-left-primary {
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+.border-left-success {
+    border-left: 4px solid #28a745 !important;
+}
+
+.border-left-warning {
+    border-left: 4px solid #ffc107 !important;
+}
+
+.border-left-danger {
+    border-left: 4px solid #dc3545 !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    #content {
+        margin-left: 0 !important;
+    }
+}
